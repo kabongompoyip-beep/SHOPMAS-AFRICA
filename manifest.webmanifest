@@ -1,0 +1,17 @@
+{
+  "name": "SHOPMASTER AFRICA",
+  "short_name": "SHOPMASTER",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#101827",
+  "description": "Gestion simple de votre commerce",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

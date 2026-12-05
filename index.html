@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="SHOPMASTER AFRICA - Gestion simple de votre commerce">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>SHOPMASTER AFRICA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">S</div><div><strong>SHOPMASTER</strong><small>AFRICA</small></div></div>
+    <div class="top-actions"><span class="offline" id="connection">● Mode local</span><button class="ghost" id="exportBtn">Exporter</button></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="shop-label">MON COMMERCE</div>
+      <button class="nav active" data-view="dashboard">▦ <span>Tableau de bord</span></button>
+      <button class="nav" data-view="products">▣ <span>Produits & stock</span></button>
+      <button class="nav" data-view="sales">＋ <span>Enregistrer une vente</span></button>
+      <button class="nav" data-view="expenses">↗ <span>Dépenses</span></button>
+      <button class="nav" data-view="debts">◷ <span>Crédits clients</span></button>
+      <div class="sidebar-note">Version de démarrage<br><b>Kinshasa · RDC</b></div>
+    </aside>
+    <main class="main">
+      <section class="view" id="dashboard">
+        <div class="heading"><div><p class="eyebrow">VOTRE ACTIVITÉ</p><h1>Tableau de bord</h1><p class="muted">Suivez votre commerce en un seul endroit.</p></div><button class="primary" data-go="sales">＋ Nouvelle vente</button></div>
+        <div class="stats">
+          <article class="stat"><span>Ventes du jour</span><b id="todaySales">$0.00</b><small id="salesCount">0 vente</small></article>
+          <article class="stat"><span>Bénéfice brut estimé</span><b id="todayProfit">$0.00</b><small>Sur les ventes enregistrées aujourd'hui</small></article>
+          <article class="stat"><span>Valeur du stock</span><b id="stockValue">$0.00</b><small id="productCount">0 produit</small></article>
+          <article class="stat"><span>Dépenses du jour</span><b id="todayExpenses">$0.00</b><small>Charges enregistrées aujourd'hui</small></article>
+        </div>
+        <div class="panel-grid">
+          <article class="panel"><div class="panel-title"><h2>Stock à surveiller</h2><button class="text-btn" data-go="products">Voir tout</button></div><div id="lowStock" class="empty">Aucun produit à surveiller.</div></article>
+          <article class="panel"><div class="panel-title"><h2>Activité récente</h2><button class="text-btn" data-go="sales">Nouvelle vente</button></div><div id="recentActivity" class="empty">Vos ventes apparaîtront ici.</div></article>
+        </div>
+        <p class="notice">⚠️ Démo locale : les données restent sur cet appareil. Ne désinstallez pas le navigateur et exportez régulièrement vos données. La synchronisation cloud multi-utilisateur sera ajoutée dans une prochaine étape.</p>
+      </section>
+
+      <section class="view hidden" id="products">
+        <div class="heading"><div><p class="eyebrow">INVENTAIRE</p><h1>Produits & stock</h1><p class="muted">Ajoutez vos articles et surveillez les quantités.</p></div><button class="primary" id="addProductBtn">＋ Ajouter un produit</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Produit</th><th>Prix achat</th><th>Prix vente</th><th>Stock</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div><div id="noProducts" class="empty">Aucun produit. Ajoutez votre premier article.</div></div>
+      </section>
+
+      <section class="view hidden" id="sales">
+        <div class="heading"><div><p class="eyebrow">ENCAISSEMENT</p><h1>Enregistrer une vente</h1><p class="muted">La quantité en stock sera mise à jour automatiquement.</p></div></div>
+        <div class="form-panel">
+          <form id="saleForm" class="form">
+            <label>Produit<select id="saleProduct" required><option value="">Choisir un produit</option></select></label>
+            <label>Quantité<input id="saleQty" type="number" min="1" step="1" value="1" required></label>
+            <label>Montant reçu en<select id="saleCurrency"><option value="USD">USD ($)</option><option value="CDF">CDF (FC)</option></select></label>
+            <label>Mode de paiement<select id="saleMethod"><option>Espèces</option><option>Mobile Money</option><option>Autre</option></select></label>
+            <div class="form-foot"><div><small>Total estimé</small><strong id="saleTotal">$0.00</strong></div><button class="primary" type="submit">Valider la vente</button></div>
+          </form>
+        </div>
+        <div class="panel"><h2>Historique des ventes</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Total</th><th>Paiement</th></tr></thead><tbody id="saleRows"></tbody></table></div><div id="noSales" class="empty">Aucune vente enregistrée.</div></div>
+      </section>
+
+      <section class="view hidden" id="expenses">
+        <div class="heading"><div><p class="eyebrow">SORTIES D'ARGENT</p><h1>Dépenses</h1><p class="muted">Notez les charges de votre commerce.</p></div></div>
+        <div class="form-panel"><form id="expenseForm" class="form">
+          <label>Description<input id="expenseName" placeholder="Ex. Transport, électricité" required></label>
+          <label>Montant<input id="expenseAmount" type="number" min="0.01" step="0.01" required></label>
+          <label>Devise<select id="expenseCurrency"><option>USD</option><option>CDF</option></select></label>
+          <button class="primary" type="submit">＋ Ajouter la dépense</button>
+        </form></div>
+        <div class="panel"><h2>Historique des dépenses</h2><div id="expenseRows" class="list"></div><div id="noExpenses" class="empty">Aucune dépense enregistrée.</div></div>
+      </section>
+
+      <section class="view hidden" id="debts">
+        <div class="heading"><div><p class="eyebrow">SUIVI CLIENT</p><h1>Crédits clients</h1><p class="muted">Gardez une trace des ventes à crédit.</p></div></div>
+        <div class="form-panel"><form id="debtForm" class="form">
+          <label>Nom du client<input id="debtCustomer" placeholder="Nom du client" required></label>
+          <label>Montant dû<input id="debtAmount" type="number" min="0.01" step="0.01" required></label>
+          <label>Devise<select id="debtCurrency"><option>USD</option><option>CDF</option></select></label>
+          <button class="primary" type="submit">＋ Enregistrer le crédit</button>
+        </form></div>
+        <div class="panel"><h2>Clients débiteurs</h2><div id="debtRows" class="list"></div><div id="noDebts" class="empty">Aucun crédit client enregistré.</div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="productDialog"><form method="dialog" id="productForm" class="dialog-form">
+    <div class="panel-title"><h2>Ajouter un produit</h2><button class="icon-btn" value="cancel" aria-label="Fermer">×</button></div>
+    <label>Nom du produit<input id="productName" required placeholder="Ex. Eau minérale"></label>
+    <div class="two"><label>Prix d'achat ($)<input id="productCost" type="number" min="0" step="0.01" required></label><label>Prix de vente ($)<input id="productPrice" type="number" min="0" step="0.01" required></label></div>
+    <div class="two"><label>Quantité en stock<input id="productStock" type="number" min="0" step="1" required></label><label>Alerte si stock ≤<input id="productAlert" type="number" min="0" step="1" value="5"></label></div>
+    <button class="primary full" type="submit">Enregistrer le produit</button>
+  </form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
